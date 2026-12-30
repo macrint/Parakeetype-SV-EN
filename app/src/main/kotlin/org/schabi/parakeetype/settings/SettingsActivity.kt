@@ -15,7 +15,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
+import org.schabi.parakeetype.settings.model.Bundled
+import org.schabi.parakeetype.settings.preferences.AppPreferences
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
@@ -44,7 +50,6 @@ import org.schabi.parakeetype.settings.screens.ReplacementsScreen
 import org.schabi.parakeetype.settings.screens.SpeechPreferencesScreen
 import org.schabi.parakeetype.settings.screens.ToolsPreferencesScreen
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
-import org.woheller69.freeDroidWarn.FreeDroidWarn
 
 /** Entry-point for the Parakeetype companion / settings app (the launcher icon). */
 class SettingsActivity : ComponentActivity() {
@@ -52,20 +57,48 @@ class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (ModelStorageManager.isModelReady(this) && PermissionHelper.hasRecordPermission(this)) {
-            startForegroundService(Intent(this, InferenceService::class.java))
-        }
-
         enableEdgeToEdge()
         setContent {
             ParakeetypeTheme {
+                var ready by remember { mutableStateOf(ModelStorageManager.isModelReady(this)) }
+                var fraction by remember { mutableFloatStateOf(0f) }
+                var failure by remember { mutableStateOf(false) }
+                var attempt by remember { mutableIntStateOf(0) }
+                LaunchedEffect(attempt) {
+                    try {
+                        Bundled.install(applicationContext) { fraction = it }
+                        ready = true
+                    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                    catch (e: Exception) {
+                        android.util.Log.e("Pack", "Preparing offline models", e)
+                        failure = true
+                    }
+                    if (ready && PermissionHelper.hasRecordPermission(this@SettingsActivity)
+                        && AppPreferences(applicationContext).keepModelLoaded.first())
+                        InferenceService.startKeepLoaded(this@SettingsActivity)
+                }
+                if (!ready) {
+                    Surface(Modifier.fillMaxSize()) {
+                        Column(Modifier.fillMaxSize().systemBarsPadding().padding(32.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.Start) {
+                            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
+                            Spacer(Modifier.height(16.dp))
+                            Text(stringResource(if (failure) R.string.dual_install_failed else R.string.dual_preparing))
+                            Spacer(Modifier.height(20.dp))
+                            if (failure) Button(onClick = { fraction=0f; failure=false; attempt++ }) {
+                                Text(stringResource(R.string.dual_retry))
+                            } else LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                    return@ParakeetypeTheme
+                }
                 val navController = rememberNavController()
                 SettingsNavHost(navController = navController)
                 val hasCrashReport by CrashReporter.hasPendingReport.collectAsState()
                 if (hasCrashReport) CrashReportDialog()
             }
         }
-        FreeDroidWarn.showWarningOnUpgrade(this, BuildConfig.VERSION_CODE)
     }
 }
 

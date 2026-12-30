@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Parakeetype</string>
-    <string name="service_name">Reconhecimento de voz Parakeetype</string>
-    <string name="subtype_voice">Entrada de voz Parakeetype</string>
+    <string name="app_name">Parakeetype SV+EN</string>
+    <string name="service_name">Reconhecimento de voz Parakeetype SV+EN</string>
+    <string name="subtype_voice">Entrada de voz Parakeetype SV+EN</string>
 
     <!-- Navigation titles -->
-    <string name="nav_title_model">Instalar modelo</string>
+    <string name="nav_title_model">Dictation models</string>
     <string name="nav_title_input">Microfone, ativação &amp; esquema</string>
     <string name="nav_title_speech">Processamento de voz</string>
     <string name="nav_title_tools">Diagnóstico</string>
@@ -21,7 +21,7 @@
     <string name="action_save">Guardar</string>
     <string name="action_retry">Tentar novamente</string>
     <string name="action_set_as_active">Definir como ativo</string>
-    <string name="action_open_parakeetype">Abrir o Parakeetype</string>
+    <string name="action_open_parakeetype">Abrir o Parakeetype SV+EN</string>
 
     <!-- Common states -->
 
@@ -54,21 +54,21 @@
     <string name="home_section_configuration">Configuração</string>
     <string name="home_ime_enabled">Teclado ativado</string>
     <string name="home_ime_not_enabled">Teclado não ativado</string>
-    <string name="home_ime_enabled_subtitle">O Parakeetype está na lista de teclados.</string>
-    <string name="home_ime_not_enabled_subtitle">Adicione o Parakeetype nas definições de teclado do sistema.</string>
+    <string name="home_ime_enabled_subtitle">O Parakeetype SV+EN está na lista de teclados.</string>
+    <string name="home_ime_not_enabled_subtitle">Adicione o Parakeetype SV+EN nas definições de teclado do sistema.</string>
     <string name="home_mic_granted">Acesso ao microfone concedido</string>
     <string name="home_mic_required">Autorização do microfone necessária</string>
     <string name="home_mic_granted_subtitle">O áudio é processado inteiramente no dispositivo.</string>
     <string name="home_mic_required_subtitle">Toque para conceder acesso ao microfone.</string>
-    <string name="home_model_ready">Modelo pronto</string>
+    <string name="home_model_ready">Swedish and English</string>
     <string name="home_model_not_downloaded">Modelo não instalado</string>
-    <string name="home_model_ready_subtitle">Está instalado um modelo de transcrição pronto a usar.</string>
+    <string name="home_model_ready_subtitle">Choose a language, a model or automatic detection.</string>
     <string name="home_model_not_downloaded_subtitle">Instale um modelo de transcrição para utilizar o teclado.</string>
     <string name="home_recognizer_default">Entrada de voz do sistema definida</string>
     <string name="home_recognizer_not_default">Entrada de voz do sistema não definida</string>
-    <string name="home_recognizer_default_subtitle">Outras apps usam o Parakeetype para converter voz em texto.</string>
-    <string name="home_recognizer_not_default_subtitle">Opcional: selecione o Parakeetype como entrada de voz do sistema para que outras apps o possam usar.</string>
-    <string name="home_recognizer_not_default_speech_subtitle">Opcional: em Voz › Entrada de voz, selecione o Parakeetype para que outras apps o possam usar.</string>
+    <string name="home_recognizer_default_subtitle">Outras apps usam o Parakeetype SV+EN para converter voz em texto.</string>
+    <string name="home_recognizer_not_default_subtitle">Opcional: selecione o Parakeetype SV+EN como entrada de voz do sistema para que outras apps o possam usar.</string>
+    <string name="home_recognizer_not_default_speech_subtitle">Opcional: em Voz › Entrada de voz, selecione o Parakeetype SV+EN para que outras apps o possam usar.</string>
     <string name="home_pref_input">Microfone, modo de ativação &amp; esquema</string>
     <string name="home_pref_speech">Atividade de voz, pós-processamento &amp; memória do modelo</string>
     <string name="home_pref_tools">Diagnóstico</string>
@@ -80,7 +80,7 @@
     <string name="pref_trigger_hold">Manter premido para falar</string>
     <string name="pref_trigger_tap_toggle">Tocar para alternar</string>
     <string name="pref_instant_mode_title">Modo instantâneo</string>
-    <string name="pref_instant_mode_subtitle">Começa a ouvir assim que muda para o Parakeetype, p. ex. com a tecla de microfone de outro teclado. Quando deixa de falar, o texto é escrito e volta a esse teclado. As gravações iniciadas com o botão de falar também voltam assim que o texto é escrito.</string>
+    <string name="pref_instant_mode_subtitle">Começa a ouvir assim que muda para o Parakeetype SV+EN, p. ex. com a tecla de microfone de outro teclado. Quando deixa de falar, o texto é escrito e volta a esse teclado. As gravações iniciadas com o botão de falar também voltam assim que o texto é escrito.</string>
     <string name="pref_delete_title">Botão Eliminar</string>
     <string name="pref_delete_subtitle">O que o botão do caixote do lixo no teclado elimina. «Última frase» remove apenas a frase mais recente antes do cursor, para que um documento longo nunca seja apagado por engano.</string>
     <string name="pref_delete_all">Todo o texto</string>
@@ -99,7 +99,7 @@
     <string name="pref_postprocessing_title">Pós-processamento da transcrição</string>
     <string name="pref_postprocessing_subtitle">Remove palavras de preenchimento (hã, hum, hmm), reduz gaguejos e limpa frases repetidas que o modelo por vezes alucina. Desative para receber a saída em bruto exata do modelo – útil para diagnosticar se a limpeza é responsável por palavras omitidas ou alteradas.</string>
     <string name="pref_keep_loaded_title">Manter o modelo carregado</string>
-    <string name="pref_keep_loaded_subtitle">Mantém o modelo de voz na memória enquanto utiliza outro teclado, para que o ditado esteja pronto de imediato quando voltar, em vez de recarregar o modelo. Executa um serviço em primeiro plano com uma notificação persistente e ocupa cerca de 700 MB de RAM.</string>
+    <string name="pref_keep_loaded_subtitle">Off by default. Keep the last model ready between recordings with a persistent notification. To keep both, open Dictation models.</string>
     <string name="pref_load_on_startup_title">Carregar o modelo ao iniciar</string>
     <string name="pref_load_on_startup_subtitle">Carrega o modelo de voz em segundo plano após o arranque do dispositivo, após uma atualização da app e após uma cópia de segurança, para que o ditado fique pronto de imediato. Requer «Manter o modelo carregado».</string>
     <string name="pref_diagnostics_title">Diagnóstico do pipeline</string>
@@ -130,7 +130,7 @@
 
     <!-- Model screen -->
     <string name="model_screen_title">Modelos de reconhecimento de voz</string>
-    <string name="model_screen_subtitle">Instale um modelo e toque em «Definir como ativo» para o utilizar na transcrição. Só é carregado um modelo de cada vez. O Parakeetype não tem acesso à Internet: transfere o ficheiro do modelo no navegador e importa-o aqui.</string>
+    <string name="model_screen_subtitle">Instale um modelo e toque em «Definir como ativo» para o utilizar na transcrição. Só é carregado um modelo de cada vez. O Parakeetype SV+EN não tem acesso à Internet: transfere o ficheiro do modelo no navegador e importa-o aqui.</string>
     <string name="model_size_format">~%d MB</string>
     <string name="model_active_label">Modelo ativo</string>
     <string name="dialog_delete_title">Confirmar eliminação</string>
@@ -141,25 +141,25 @@
     <string name="model_importing_format">A importar… %d%%</string>
     <string name="model_no_browser">Não foi encontrado nenhum navegador para abrir a ligação de transferência.</string>
     <string name="model_import_success">Modelo importado. Já pode eliminar o arquivo transferido.</string>
-    <string name="model_import_not_archive">O ficheiro selecionado não é um arquivo de modelo do Parakeetype.</string>
+    <string name="model_import_not_archive">O ficheiro selecionado não é um arquivo de modelo do Parakeetype SV+EN.</string>
     <string name="model_import_missing_files">O arquivo está incompleto. Em falta: %s</string>
     <string name="model_import_corrupted">O arquivo está danificado (a soma de verificação não corresponde): %s. Transfira-o novamente.</string>
     <string name="model_import_io_error">Falha na importação: %s</string>
 
     <!-- Inference service notifications -->
-    <string name="notif_channel_name">Transcrição de voz Parakeetype</string>
+    <string name="notif_channel_name">Transcrição de voz Parakeetype SV+EN</string>
     <string name="notif_channel_desc">Apresentada enquanto o motor de transcrição de voz está ativo</string>
     <string name="notif_engine_loading">A carregar o motor de transcrição…</string>
-    <string name="notif_model_not_downloaded">Modelo não instalado – abra o Parakeetype para o instalar</string>
-    <string name="notif_engine_ready">Parakeetype pronto (%s)</string>
+    <string name="notif_model_not_downloaded">Modelo não instalado – abra o Parakeetype SV+EN para o instalar</string>
+    <string name="notif_engine_ready">Parakeetype SV+EN pronto (%s)</string>
     <string name="notif_engine_failed">Falha ao carregar o motor: %s</string>
 
     <!-- Keyboard status messages -->
     <string name="status_transcribing">A transcrever…</string>
     <string name="status_no_speech">Não percebi – tente novamente</string>
-    <string name="status_engine_model_missing">Modelo não instalado – abra o Parakeetype para o instalar</string>
+    <string name="status_engine_model_missing">Modelo não instalado – abra o Parakeetype SV+EN para o instalar</string>
     <string name="status_engine_loading">A carregar o motor de transcrição…</string>
-    <string name="status_error_mic_permission">Autorização do microfone recusada – abra o Parakeetype para a conceder</string>
+    <string name="status_error_mic_permission">Autorização do microfone recusada – abra o Parakeetype SV+EN para a conceder</string>
     <string name="status_error_mic_init">Não foi possível abrir o microfone</string>
     <string name="status_error_mic_busy">O microfone está a ser utilizado por outra aplicação</string>
     <string name="status_error_transcription">Falha na transcrição</string>
@@ -199,23 +199,41 @@
 
     <!-- Crash reports (local only, shared on request) -->
     <string name="crash_channel_name">Relatórios de falhas</string>
-    <string name="crash_channel_desc">Apresentada após uma falha do Parakeetype, para partilhar o registo da falha</string>
-    <string name="crash_notif_title">O Parakeetype falhou</string>
+    <string name="crash_channel_desc">Apresentada após uma falha do Parakeetype SV+EN, para partilhar o registo da falha</string>
+    <string name="crash_notif_title">O Parakeetype SV+EN falhou</string>
     <string name="crash_notif_text">Toque para partilhar o registo da falha</string>
-    <string name="crash_dialog_title">O Parakeetype falhou</string>
-    <string name="crash_dialog_message">Foi guardado um registo da falha neste dispositivo. Partilhá-lo com o programador ajuda a resolver o problema.\n\nO registo contém apenas as linhas de registo do próprio Parakeetype, mas estas podem incluir texto que ditou. Nunca é enviado para lado nenhum, a menos que o partilhe.</string>
+    <string name="crash_dialog_title">O Parakeetype SV+EN falhou</string>
+    <string name="crash_dialog_message">Foi guardado um registo da falha neste dispositivo. Partilhá-lo com o programador ajuda a resolver o problema.\n\nO registo contém apenas as linhas de registo do próprio Parakeetype SV+EN, mas estas podem incluir texto que ditou. Nunca é enviado para lado nenhum, a menos que o partilhe.</string>
     <string name="crash_action_share">Partilhar</string>
     <string name="crash_action_dismiss">Ignorar</string>
     <string name="crash_share_title">Partilhar registo da falha</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
-    <string name="voice_input_label">Entrada de voz Parakeetype</string>
+    <string name="voice_input_label">Entrada de voz Parakeetype SV+EN</string>
     <string name="voice_input_speak_now">Fale agora</string>
     <string name="voice_input_transcribing">A transcrever…</string>
     <string name="voice_input_done">Concluído</string>
     <string name="voice_input_retry">Tentar novamente</string>
-    <string name="voice_input_error_no_model">Nenhum modelo de voz instalado. Abra o Parakeetype para instalar um.</string>
-    <string name="voice_input_error_permission">O Parakeetype precisa de acesso ao microfone.</string>
+    <string name="voice_input_error_no_model">Nenhum modelo de voz instalado. Abra o Parakeetype SV+EN para instalar um.</string>
+    <string name="voice_input_error_permission">O Parakeetype SV+EN precisa de acesso ao microfone.</string>
     <string name="voice_input_error_audio">Não foi possível abrir o microfone.</string>
     <string name="voice_input_error_generic">Falha no reconhecimento de voz.</string>
+    <string name="dual_auto">Automatic detection</string>
+    <string name="dual_key">Keys</string>
+    <string name="dual_auto_short">Auto</string>
+    <string name="dual_follow">Follow keyboard or app</string>
+    <string name="dual_sv">Swedish · Pianissimo</string>
+    <string name="dual_en">English · Parakeet Ultra</string>
+    <string name="dual_title">Dictation language</string>
+    <string name="dual_sub">Auto uses the first few seconds to choose one model per recording. Follow uses the previous keyboard or app language when available, otherwise Auto. For short phrases, select a language before speaking.</string>
+    <string name="dual_memory">Memory and performance</string>
+    <string name="dual_memory_hint">By default, the app loads models on demand and releases them after dictation. Turn on Keep Model Loaded in Speech Processing to keep the last model or both.</string>
+    <string name="dual_both">Keep both models ready</string>
+    <string name="dual_ram">Faster switching uses more memory. Android can still unload the models.</string>
+    <string name="dual_threads">CPU threads</string>
+    <string name="dual_threads_hint">Start with 2. More threads can reduce delays but may increase heat and battery use.</string>
+    <string name="dual_credit">Swedish uses Klang Pianissimo. English uses Moondream Parakeet Ultra, which also understands Swedish. Both are based on NVIDIA Parakeet and licensed under CC BY 4.0. All speech processing runs on this device.</string>
+    <string name="dual_preparing">Preparing Swedish and English for offline dictation. Keep this screen open while the app verifies both models.</string>
+    <string name="dual_install_failed">Could not prepare the models. Check that you have at least 1.5 GB free and try again.</string>
+    <string name="dual_retry">Try again</string>
 </resources>

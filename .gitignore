@@ -43,3 +43,25 @@ google-services.json
 
 # build output
 /app/release
+
+# Personal fork
+/pack/
+*.p12
+password.txt
+/signing/
+*.apk.00*
+/fixtures/
+*.wav
+*.onnx
+*.onnx_data*
+*.safetensors
+*.pfx
+*.pem
+*.key
+*.idsig
+*.download
+*.zip
+*.apk.*
+.env
+.env.*
+__pycache__/

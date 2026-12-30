@@ -463,6 +463,16 @@ class ParakeetypeInputMethodService :
 
     override fun onStartInputView(editorInfo: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(editorInfo, restarting)
+        // Android does not guarantee visibility of the preceding IME. Prefer the
+        // text keyboard subtype, then the input field hint. Otherwise use Auto.
+        val manager = getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+        @Suppress("DEPRECATION")
+        val previous = runCatching { manager.lastInputMethodSubtype }.getOrNull()
+        keyboardViewModel.keyboardHint = previous?.takeIf { it.mode == "keyboard" }?.let {
+            @Suppress("DEPRECATION")
+            it.languageTag.ifBlank { it.locale }
+        }?.takeIf { it.take(2) in listOf("sv","en") }
+            ?: editorInfo?.hintLocales?.get(0)?.language
         if (firstInputView) {
             firstInputView = false
             if (SystemClock.elapsedRealtime() - createdAtMs < INSTANT_SWITCH_WINDOW_MS) {

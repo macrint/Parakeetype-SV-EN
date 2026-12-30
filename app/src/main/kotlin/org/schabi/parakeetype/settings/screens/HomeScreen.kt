@@ -76,11 +76,12 @@ fun HomeScreen(
     var isModelReady by remember { mutableStateOf(ModelRegistry.all.any { ModelStorageManager.isModelReady(context, it) }) }
     var isDefaultRecognizer by remember { mutableStateOf(isParakeetypeDefaultRecognizer(context)) }
 
+    val keep by remember { org.schabi.parakeetype.settings.preferences.AppPreferences(context.applicationContext).keepModelLoaded }.collectAsState(initial = false)
     val micPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         hasMicPermission = granted
-        if (granted && ModelStorageManager.isModelReady(context)) {
+        if (keep && granted && ModelStorageManager.isModelReady(context)) {
             context.startForegroundService(Intent(context, InferenceService::class.java))
         }
     }

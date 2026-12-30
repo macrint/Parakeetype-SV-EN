@@ -1,0 +1,8 @@
+Pianissimo Swedish INT8 by Klang AI AB, a fine-tune of NVIDIA Parakeet TDT 0.6B v3
+https://huggingface.co/KlangAI/pianissimo-sv
+https://huggingface.co/KlangAI/pianissimo-sv-onnx/tree/63730c6021234f26b9bbae9a07a04fec39e7a52e
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+Klang's ONNX INT8 encoder, fused decoder, nemo128 and vocabulary are redistributed
+unchanged for on-device use under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/legalcode
+This is an independent fork with no affiliation or endorsement.

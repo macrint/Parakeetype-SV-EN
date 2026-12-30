@@ -74,6 +74,7 @@ data class RecognitionOptions(
     val wordTiming: Boolean = false,
     /** [RecognizerIntent.EXTRA_REQUEST_WORD_CONFIDENCE]: report the confidence of each word of a result. */
     val wordConfidence: Boolean = false,
+    val languageHint: String? = null,
 ) {
     /** Whether results carry their words (`RECOGNITION_PARTS`). */
     val words: Boolean get() = wordTiming || wordConfidence
@@ -84,6 +85,7 @@ data class RecognitionOptions(
             val languageCallback = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
             val languageSwitch = languageCallback && intent.getStringExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH) != null
             return RecognitionOptions(
+                languageHint = intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE),
                 partialResults = intent.getBooleanExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false),
                 // The segment callbacks exist since API 33.
                 segmented = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -350,6 +352,7 @@ class RecognitionSession(
             formatNumbersAsDigits = numbersAsDigits,
             replacements = replacements,
             wordTimings = options.words,
+            languageHint = options.languageHint,
         ).collect { result ->
             if (finished) return@collect
             when (result) {

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Parakeetype</string>
-    <string name="service_name">Parakeetype beszédfelismerés</string>
-    <string name="subtype_voice">Parakeetype hangbevitel</string>
+    <string name="app_name">Parakeetype SV+EN</string>
+    <string name="service_name">Parakeetype SV+EN beszédfelismerés</string>
+    <string name="subtype_voice">Parakeetype SV+EN hangbevitel</string>
 
     <!-- Navigation titles -->
-    <string name="nav_title_model">Modell telepítése</string>
+    <string name="nav_title_model">Dictation models</string>
     <string name="nav_title_input">Mikrofon, indítás &amp; elrendezés</string>
     <string name="nav_title_speech">Beszédfeldolgozás</string>
     <string name="nav_title_tools">Diagnosztika</string>
@@ -21,7 +21,7 @@
     <string name="action_save">Mentés</string>
     <string name="action_retry">Újra</string>
     <string name="action_set_as_active">Beállítás aktívként</string>
-    <string name="action_open_parakeetype">Parakeetype megnyitása</string>
+    <string name="action_open_parakeetype">Parakeetype SV+EN megnyitása</string>
 
     <!-- Common states -->
 
@@ -54,21 +54,21 @@
     <string name="home_section_configuration">Konfiguráció</string>
     <string name="home_ime_enabled">Billentyűzet engedélyezve</string>
     <string name="home_ime_not_enabled">A billentyűzet nincs engedélyezve</string>
-    <string name="home_ime_enabled_subtitle">A Parakeetype szerepel a billentyűzetek listájában.</string>
-    <string name="home_ime_not_enabled_subtitle">Adja hozzá a Parakeetype alkalmazást a rendszer billentyűzetbeállításaiban.</string>
+    <string name="home_ime_enabled_subtitle">A Parakeetype SV+EN szerepel a billentyűzetek listájában.</string>
+    <string name="home_ime_not_enabled_subtitle">Adja hozzá a Parakeetype SV+EN alkalmazást a rendszer billentyűzetbeállításaiban.</string>
     <string name="home_mic_granted">Mikrofon-hozzáférés megadva</string>
     <string name="home_mic_required">Mikrofonengedély szükséges</string>
     <string name="home_mic_granted_subtitle">A hang feldolgozása teljes egészében az eszközön történik.</string>
     <string name="home_mic_required_subtitle">Koppintson a mikrofon-hozzáférés megadásához.</string>
-    <string name="home_model_ready">A modell készen áll</string>
+    <string name="home_model_ready">Swedish and English</string>
     <string name="home_model_not_downloaded">A modell nincs telepítve</string>
-    <string name="home_model_ready_subtitle">Egy átírási modell telepítve van és készen áll.</string>
+    <string name="home_model_ready_subtitle">Choose a language, a model or automatic detection.</string>
     <string name="home_model_not_downloaded_subtitle">Telepítsen egy átírási modellt a billentyűzet használatához.</string>
     <string name="home_recognizer_default">Rendszerszintű hangbevitel beállítva</string>
     <string name="home_recognizer_not_default">Rendszerszintű hangbevitel nincs beállítva</string>
-    <string name="home_recognizer_default_subtitle">Más alkalmazások a Parakeetype-ot használják beszédfelismerésre.</string>
-    <string name="home_recognizer_not_default_subtitle">Opcionális: válassza a Parakeetype-ot rendszerszintű hangbevitelnek, hogy más alkalmazások is használhassák.</string>
-    <string name="home_recognizer_not_default_speech_subtitle">Opcionális: a Beszéd › Hangbevitel menüben válassza a Parakeetype-ot, hogy más alkalmazások is használhassák.</string>
+    <string name="home_recognizer_default_subtitle">Más alkalmazások a Parakeetype SV+EN-ot használják beszédfelismerésre.</string>
+    <string name="home_recognizer_not_default_subtitle">Opcionális: válassza a Parakeetype SV+EN-ot rendszerszintű hangbevitelnek, hogy más alkalmazások is használhassák.</string>
+    <string name="home_recognizer_not_default_speech_subtitle">Opcionális: a Beszéd › Hangbevitel menüben válassza a Parakeetype SV+EN-ot, hogy más alkalmazások is használhassák.</string>
     <string name="home_pref_input">Mikrofon, indítási mód &amp; elrendezés</string>
     <string name="home_pref_speech">Hangaktivitás, utófeldolgozás &amp; modellmemória</string>
     <string name="home_pref_tools">Diagnosztika</string>
@@ -80,7 +80,7 @@
     <string name="pref_trigger_hold">Nyomva tartás beszédhez</string>
     <string name="pref_trigger_tap_toggle">Koppintás a váltáshoz</string>
     <string name="pref_instant_mode_title">Azonnali mód</string>
-    <string name="pref_instant_mode_subtitle">Azonnal elkezd figyelni, amint átvált a Parakeetype-ra, pl. egy másik billentyűzet mikrofon gombjával. Amikor abbahagyja a beszédet, a szöveg bekerül, és visszavált arra a billentyűzetre. A beszéd gombbal indított felvételek is visszaváltanak, amint a szövegük bekerült.</string>
+    <string name="pref_instant_mode_subtitle">Azonnal elkezd figyelni, amint átvált a Parakeetype SV+EN-ra, pl. egy másik billentyűzet mikrofon gombjával. Amikor abbahagyja a beszédet, a szöveg bekerül, és visszavált arra a billentyűzetre. A beszéd gombbal indított felvételek is visszaváltanak, amint a szövegük bekerült.</string>
     <string name="pref_delete_title">Törlés gomb</string>
     <string name="pref_delete_subtitle">Mit töröl a billentyűzet kuka gombja. Az „Utolsó mondat” csak a kurzor előtti legutóbbi mondatot távolítja el, így egy hosszú dokumentum sosem törlődik véletlenül.</string>
     <string name="pref_delete_all">Teljes szöveg</string>
@@ -99,7 +99,7 @@
     <string name="pref_postprocessing_title">Átirat utófeldolgozása</string>
     <string name="pref_postprocessing_subtitle">Eltávolítja a töltelékszavakat (ö, hm, hmm), összevonja a dadogást, és kitisztítja a modell által néha hallucinált ismétlődő kifejezéseket. Kapcsolja ki, ha a modell pontos, nyers kimenetét szeretné kapni – hasznos annak megállapításához, hogy a tisztítás okozza-e a kimaradt vagy megváltozott szavakat.</string>
     <string name="pref_keep_loaded_title">Modell betöltve tartása</string>
-    <string name="pref_keep_loaded_subtitle">A beszédmodellt a memóriában tartja, amíg másik billentyűzetet használ, így visszaváltáskor a diktálás azonnal elérhető, és nem kell újra betölteni a modellt. Előtérben futó szolgáltatásként, állandó értesítéssel működik, és körülbelül 700 MB RAM-ot foglal.</string>
+    <string name="pref_keep_loaded_subtitle">Off by default. Keep the last model ready between recordings with a persistent notification. To keep both, open Dictation models.</string>
     <string name="pref_load_on_startup_title">Modell betöltése indításkor</string>
     <string name="pref_load_on_startup_subtitle">A háttérben betölti a beszédmodellt az eszköz indítása, az alkalmazás frissítése és a biztonsági mentés után, így a diktálás azonnal használható. A „Modell betöltve tartása” beállítás szükséges hozzá.</string>
     <string name="pref_diagnostics_title">Feldolgozási diagnosztika</string>
@@ -130,7 +130,7 @@
 
     <!-- Model screen -->
     <string name="model_screen_title">Beszédfelismerő modellek</string>
-    <string name="model_screen_subtitle">Telepítsen egy modellt, majd koppintson a „Beállítás aktívként” gombra, hogy azt használja az átíráshoz. Egyszerre csak egy modell van betöltve. A Parakeetype nem fér hozzá az internethez: a modellfájlt a böngészőben töltheti le, majd itt importálhatja.</string>
+    <string name="model_screen_subtitle">Telepítsen egy modellt, majd koppintson a „Beállítás aktívként” gombra, hogy azt használja az átíráshoz. Egyszerre csak egy modell van betöltve. A Parakeetype SV+EN nem fér hozzá az internethez: a modellfájlt a böngészőben töltheti le, majd itt importálhatja.</string>
     <string name="model_size_format">~%d MB</string>
     <string name="model_active_label">Aktív modell</string>
     <string name="dialog_delete_title">Törlés megerősítése</string>
@@ -141,25 +141,25 @@
     <string name="model_importing_format">Importálás… %d%%</string>
     <string name="model_no_browser">Nem található böngésző a letöltési link megnyitásához.</string>
     <string name="model_import_success">A modell importálva. Most már törölheti a letöltött archívumot.</string>
-    <string name="model_import_not_archive">A kiválasztott fájl nem Parakeetype modellarchívum.</string>
+    <string name="model_import_not_archive">A kiválasztott fájl nem Parakeetype SV+EN modellarchívum.</string>
     <string name="model_import_missing_files">Az archívum hiányos. Hiányzik: %s</string>
     <string name="model_import_corrupted">Az archívum sérült (ellenőrzőösszeg-eltérés): %s. Töltse le újra.</string>
     <string name="model_import_io_error">Sikertelen importálás: %s</string>
 
     <!-- Inference service notifications -->
-    <string name="notif_channel_name">Parakeetype hangátírás</string>
+    <string name="notif_channel_name">Parakeetype SV+EN hangátírás</string>
     <string name="notif_channel_desc">Akkor jelenik meg, amikor a hangátíró motor aktív</string>
     <string name="notif_engine_loading">Átíró motor betöltése…</string>
-    <string name="notif_model_not_downloaded">A modell nincs telepítve – a telepítéshez nyissa meg a Parakeetype alkalmazást</string>
-    <string name="notif_engine_ready">Parakeetype kész (%s)</string>
+    <string name="notif_model_not_downloaded">A modell nincs telepítve – a telepítéshez nyissa meg a Parakeetype SV+EN alkalmazást</string>
+    <string name="notif_engine_ready">Parakeetype SV+EN kész (%s)</string>
     <string name="notif_engine_failed">Nem sikerült betölteni a motort: %s</string>
 
     <!-- Keyboard status messages -->
     <string name="status_transcribing">Átírás…</string>
     <string name="status_no_speech">Nem értettem – próbálja újra</string>
-    <string name="status_engine_model_missing">A modell nincs telepítve – a telepítéshez nyissa meg a Parakeetype alkalmazást</string>
+    <string name="status_engine_model_missing">A modell nincs telepítve – a telepítéshez nyissa meg a Parakeetype SV+EN alkalmazást</string>
     <string name="status_engine_loading">Átíró motor betöltése…</string>
-    <string name="status_error_mic_permission">Mikrofonengedély megtagadva – a megadáshoz nyissa meg a Parakeetype alkalmazást</string>
+    <string name="status_error_mic_permission">Mikrofonengedély megtagadva – a megadáshoz nyissa meg a Parakeetype SV+EN alkalmazást</string>
     <string name="status_error_mic_init">Nem sikerült megnyitni a mikrofont</string>
     <string name="status_error_mic_busy">A mikrofont egy másik alkalmazás használja</string>
     <string name="status_error_transcription">Sikertelen átírás</string>
@@ -198,23 +198,41 @@
 
     <!-- Crash reports (local only, shared on request) -->
     <string name="crash_channel_name">Összeomlási jelentések</string>
-    <string name="crash_channel_desc">A Parakeetype összeomlása után jelenik meg, hogy megoszthassa az összeomlási naplót</string>
-    <string name="crash_notif_title">A Parakeetype összeomlott</string>
+    <string name="crash_channel_desc">A Parakeetype SV+EN összeomlása után jelenik meg, hogy megoszthassa az összeomlási naplót</string>
+    <string name="crash_notif_title">A Parakeetype SV+EN összeomlott</string>
     <string name="crash_notif_text">Koppintson az összeomlási napló megosztásához</string>
-    <string name="crash_dialog_title">A Parakeetype összeomlott</string>
-    <string name="crash_dialog_message">Az összeomlásról napló készült ezen az eszközön. Ha megosztja a fejlesztővel, segít a hiba kijavításában.\n\nA napló csak a Parakeetype saját naplósorait tartalmazza, de ezekben előfordulhat az Ön által diktált szöveg is. Sehová nem kerül elküldésre, hacsak Ön meg nem osztja.</string>
+    <string name="crash_dialog_title">A Parakeetype SV+EN összeomlott</string>
+    <string name="crash_dialog_message">Az összeomlásról napló készült ezen az eszközön. Ha megosztja a fejlesztővel, segít a hiba kijavításában.\n\nA napló csak a Parakeetype SV+EN saját naplósorait tartalmazza, de ezekben előfordulhat az Ön által diktált szöveg is. Sehová nem kerül elküldésre, hacsak Ön meg nem osztja.</string>
     <string name="crash_action_share">Megosztás</string>
     <string name="crash_action_dismiss">Elvetés</string>
     <string name="crash_share_title">Összeomlási napló megosztása</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
-    <string name="voice_input_label">Parakeetype hangbevitel</string>
+    <string name="voice_input_label">Parakeetype SV+EN hangbevitel</string>
     <string name="voice_input_speak_now">Most beszéljen</string>
     <string name="voice_input_transcribing">Átírás…</string>
     <string name="voice_input_done">Kész</string>
     <string name="voice_input_retry">Újra</string>
-    <string name="voice_input_error_no_model">Nincs telepített beszédmodell. A telepítéshez nyissa meg a Parakeetype alkalmazást.</string>
-    <string name="voice_input_error_permission">A Parakeetype alkalmazásnak mikrofon-hozzáférésre van szüksége.</string>
+    <string name="voice_input_error_no_model">Nincs telepített beszédmodell. A telepítéshez nyissa meg a Parakeetype SV+EN alkalmazást.</string>
+    <string name="voice_input_error_permission">A Parakeetype SV+EN alkalmazásnak mikrofon-hozzáférésre van szüksége.</string>
     <string name="voice_input_error_audio">Nem sikerült megnyitni a mikrofont.</string>
     <string name="voice_input_error_generic">A beszédfelismerés sikertelen.</string>
+    <string name="dual_auto">Automatic detection</string>
+    <string name="dual_key">Keys</string>
+    <string name="dual_auto_short">Auto</string>
+    <string name="dual_follow">Follow keyboard or app</string>
+    <string name="dual_sv">Swedish · Pianissimo</string>
+    <string name="dual_en">English · Parakeet Ultra</string>
+    <string name="dual_title">Dictation language</string>
+    <string name="dual_sub">Auto uses the first few seconds to choose one model per recording. Follow uses the previous keyboard or app language when available, otherwise Auto. For short phrases, select a language before speaking.</string>
+    <string name="dual_memory">Memory and performance</string>
+    <string name="dual_memory_hint">By default, the app loads models on demand and releases them after dictation. Turn on Keep Model Loaded in Speech Processing to keep the last model or both.</string>
+    <string name="dual_both">Keep both models ready</string>
+    <string name="dual_ram">Faster switching uses more memory. Android can still unload the models.</string>
+    <string name="dual_threads">CPU threads</string>
+    <string name="dual_threads_hint">Start with 2. More threads can reduce delays but may increase heat and battery use.</string>
+    <string name="dual_credit">Swedish uses Klang Pianissimo. English uses Moondream Parakeet Ultra, which also understands Swedish. Both are based on NVIDIA Parakeet and licensed under CC BY 4.0. All speech processing runs on this device.</string>
+    <string name="dual_preparing">Preparing Swedish and English for offline dictation. Keep this screen open while the app verifies both models.</string>
+    <string name="dual_install_failed">Could not prepare the models. Check that you have at least 1.5 GB free and try again.</string>
+    <string name="dual_retry">Try again</string>
 </resources>

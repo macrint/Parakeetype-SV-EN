@@ -13,7 +13,7 @@ Original work
 Licence
   Creative Commons Attribution 4.0 International (CC BY 4.0)
   https://creativecommons.org/licenses/by/4.0/legalcode
-  The full licence text is included in this archive as LICENSE.txt.
+  The full licence text is included in this archive as CC-BY-4.0.txt.
 
 Changes made to the original work
   - Exported to ONNX (encoder, decoder, joiner) and quantised to int8;
@@ -30,7 +30,7 @@ Disclaimer
   endorse Parakeetype or its use of the model.
 
 Silero VAD
-  silero_vad_v4.onnx is the Silero VAD v4 voice activity detection model by the
-  Silero Team (https://github.com/snakers4/silero-vad, tag v4.0, unmodified),
-  licensed under the MIT License; see LICENSE-silero-vad.txt. It is not part of
+  silero_vad_v6.onnx is the Silero VAD v6 voice activity detection model by the
+  Silero Team (https://github.com/snakers4/silero-vad, tag v6.2.3, unmodified),
+  licensed under the MIT License; see silero-vad-LICENSE.txt. It is not part of
   the Parakeet Ultra work and not covered by CC BY 4.0.

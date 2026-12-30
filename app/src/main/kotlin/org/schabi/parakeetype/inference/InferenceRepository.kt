@@ -7,6 +7,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.takeWhile
 import java.util.Locale
@@ -1265,6 +1266,7 @@ internal fun stripScriptHallucinations(text: String, language: String = "en"): S
 class InferenceRepository(
     private val engine: SpeechEngine,
     private val grammarCorrector: GrammarCorrector = NoOpGrammarCorrector,
+    private val modeFlow: Flow<String?>? = null,
 ) {
 
     /**
@@ -1317,17 +1319,22 @@ class InferenceRepository(
         formatNumbersAsDigits: Boolean = true,
         replacements: TextReplacements = TextReplacements.NONE,
         wordTimings: Boolean = false,
+        languageHint: String? = null,
+        languageChanged: (String) -> Unit = {},
     ): Flow<TranscriptResult> = channelFlow<TranscriptResult> {
         // The chunked-TDT streaming path requires the [ChunkStreamingEngine] stateful
         // decode primitives (implemented by ParakeetEngine). If a non-streaming engine is
         // configured we fall back to the legacy whole-window re-transcription path (kept
         // below) so the repository stays functional.
-        val streaming = engine as? ChunkStreamingEngine
+        val routed = (engine as? DualEngine)?.Stream(modeFlow?.first() ?: "auto", languageHint, languageChanged)
+        val streaming = routed ?: (engine as? ChunkStreamingEngine)
         if (streaming == null) {
             legacyTranscribe(audio, postprocessingEnabled, formatNumbersAsDigits).collect { send(it) }
             return@channelFlow
         }
 
+        try {
+        fun sessionLanguage() = routed?.language ?: engine.currentLanguage
         // ── Chunked-TDT streaming state ────────────────────────────────────────────────
         // The audio buffer (growing list of PCM chunks) plus the TDT decoder state. Audio is
         // processed in fixed [CHUNK_SAMPLES] strides with [RIGHT_CONTEXT_SAMPLES] of lookahead
@@ -1502,15 +1509,15 @@ class InferenceRepository(
             if (raw.isBlank()) return
             val cleaned = if (postprocessingEnabled)
                 raw.cleanTranscript(
-                    language = engine.currentLanguage,
+                    language = sessionLanguage(),
                     formatNumbersAsDigits = formatNumbersAsDigits,
                     replacements = replacements,
                 )
             else raw
             if (cleaned.isBlank()) return
             val confidence = utteranceConfidence()
-            val toSend = if (isScriptHallucination(cleaned, engine.currentLanguage)) {
-                val stripped = stripScriptHallucinations(cleaned, engine.currentLanguage)
+            val toSend = if (isScriptHallucination(cleaned, sessionLanguage())) {
+                val stripped = stripScriptHallucinations(cleaned, sessionLanguage())
                 if (stripped == null) return
                 TranscriptResult.Partial(stripped, confidence = confidence)
             } else TranscriptResult.Partial(cleaned, confidence = confidence)
@@ -1649,24 +1656,24 @@ class InferenceRepository(
             val (raw, confidence) = checkNotNull(result)
             val cleaned = if (postprocessingEnabled)
                 raw.cleanTranscript(
-                    language = engine.currentLanguage,
+                    language = sessionLanguage(),
                     formatNumbersAsDigits = formatNumbersAsDigits,
                     replacements = replacements,
                 )
             else raw
             val finalText = if (cleaned.isBlank()) raw else cleaned
             val base = TranscriptResult.Final(finalText, isUtteranceBoundary = isUtteranceBoundary, confidence = confidence)
-            val toSend = if (isScriptHallucination(finalText, engine.currentLanguage)) {
-                val stripped = stripScriptHallucinations(finalText, engine.currentLanguage)
+            val toSend = if (isScriptHallucination(finalText, sessionLanguage())) {
+                val stripped = stripScriptHallucinations(finalText, sessionLanguage())
                 if (stripped == null) {
                     Log.w(TAG, "[FINAL] entirely non-script after strip — suppressing")
                     TranscriptResult.Failure(RuntimeException("Non-Latin script detected — likely hallucination"))
                 } else {
                     Log.w(TAG, "[HALLUCINATION] stripped non-script chars from final")
-                    applyGrammarCorrection(base.copy(text = stripped), engine.currentLanguage)
+                    applyGrammarCorrection(base.copy(text = stripped), sessionLanguage())
                 }
             } else {
-                applyGrammarCorrection(base, engine.currentLanguage)
+                applyGrammarCorrection(base, sessionLanguage())
             }
             // The short-utterance attempt that won is the one decoded last, so [allTokens]
             // holds its tokens.
@@ -1713,6 +1720,9 @@ class InferenceRepository(
         } else if (totalSamples > 0) {
             Log.d(TAG, "[FINAL] end-of-stream flush ${totalSamples.toSec()}")
             flushAsFinal(isUtteranceBoundary = false)
+        }
+        } finally {
+            routed?.close()
         }
     }.flowOn(Dispatchers.Default)
 

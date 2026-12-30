@@ -149,9 +149,7 @@ class AppPreferences(private val context: Context) {
      * Defaults to [ModelId.DEFAULT] when no preference has been saved.
      */
     val selectedModelId: Flow<ModelId> = context.dataStore.data.map { prefs ->
-        val stored = prefs[keySelectedModelId]
-        if (stored != null) runCatching { ModelId.valueOf(stored) }.getOrDefault(ModelId.DEFAULT)
-        else ModelId.DEFAULT
+        ModelId.DEFAULT // This edition has a single, embedded bilingual pack.
     }
 
     suspend fun setSelectedModelId(modelId: ModelId) {
@@ -188,6 +186,20 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setShowPipelineDiagnostics(enabled: Boolean) {
         context.dataStore.edit { prefs -> prefs[keyShowPipelineDiagnostics] = enabled }
+    }
+
+    private val keyKeepBoth = booleanPreferencesKey("keep_both")
+    private val keyWorkers = stringPreferencesKey("dual_workers")
+    val keepBoth = context.dataStore.data.map { it[keyKeepBoth] ?: false }
+    suspend fun setKeepBoth(value: Boolean) { context.dataStore.edit { it[keyKeepBoth] = value } }
+    suspend fun setWorkers(value: String) { context.dataStore.edit { it[keyWorkers] = value } }
+    val dualConfig = context.dataStore.data.map {
+        val residency = when {
+            it[keyKeepModelLoaded] != true -> 0
+            it[keyKeepBoth] == true -> 2
+            else -> 1
+        }
+        residency to (it[keyWorkers]?.toIntOrNull()?.coerceIn(1,4) ?: 2)
     }
 
     private val keyForcedLanguage = stringPreferencesKey("forced_language")
@@ -244,7 +256,7 @@ class AppPreferences(private val context: Context) {
      * picked. Opt-out; defaults to `true`.
      */
     val keepModelLoaded: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[keyKeepModelLoaded] ?: true
+        prefs[keyKeepModelLoaded] ?: false
     }
 
     suspend fun setKeepModelLoaded(enabled: Boolean) {
@@ -260,7 +272,7 @@ class AppPreferences(private val context: Context) {
      * the keyboard or the app to be opened. Opt-out; defaults to `true`.
      */
     val loadModelOnStartup: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[keyLoadModelOnStartup] ?: true
+        prefs[keyLoadModelOnStartup] ?: false
     }
 
     suspend fun setLoadModelOnStartup(enabled: Boolean) {
@@ -369,11 +381,11 @@ class AppPreferences(private val context: Context) {
     private val exportedBooleans = listOf(
         keyInstantMode, keyLeftHandedMode, keyRawMicCapture, keyVadEnabled,
         keyPostprocessingEnabled, keyShowPipelineDiagnostics, keyFormatNumbersAsDigits,
-        keyKeepModelLoaded,
+        keyKeepModelLoaded, keyKeepBoth, keyLoadModelOnStartup,
     )
     private val exportedStrings = listOf(
         keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
-        keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage,
+        keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage, keyWorkers,
     )
 
     private companion object {

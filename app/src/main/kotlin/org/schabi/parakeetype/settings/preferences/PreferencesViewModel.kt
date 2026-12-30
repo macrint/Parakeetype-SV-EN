@@ -123,7 +123,7 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     val keepModelLoaded: StateFlow<Boolean> = prefs.keepModelLoaded.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = true,
+        initialValue = false,
     )
 
     /**
@@ -142,7 +142,7 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     val loadModelOnStartup: StateFlow<Boolean> = prefs.loadModelOnStartup.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = true,
+        initialValue = false,
     )
 
     fun setLoadModelOnStartup(enabled: Boolean) {

@@ -96,6 +96,9 @@ fun KeyboardScreen(
     micLevel: () -> Float = { 0f },
     diagnostics: PipelineDiagnostics = PipelineDiagnostics(),
     previewForceLockHint: Boolean = false,
+    mode: String = "auto",
+    actualLanguage: String = "en",
+    onMode: (String) -> Unit = {},
     /**
      * Fixed height in pixels for the main keyboard content area (buttons, status row).
      * When non-zero this is used directly so the content has a stable size. Defaults to 0 for previews, which fall back to [Modifier.weight].
@@ -186,6 +189,29 @@ fun KeyboardScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
 
+                val canChange = uiState == KeyboardUiState.Idle || uiState == KeyboardUiState.NoSpeech
+                var expanded by remember { mutableStateOf(false) }
+                Box {
+                    val label = when {
+                        uiState is KeyboardUiState.Processing -> actualLanguage.uppercase()
+                        mode == "keyboard" -> stringResource(R.string.dual_key)
+                        mode == "sv" || mode == "en" -> mode.uppercase()
+                        else -> stringResource(R.string.dual_auto_short)
+                    }
+                    androidx.compose.material3.TextButton(
+                        enabled = canChange, onClick = { expanded = true }
+                    ) { Text(label, maxLines = 1) }
+                    androidx.compose.material3.DropdownMenu(
+                        expanded = expanded && canChange, onDismissRequest = { expanded = false }
+                    ) {
+                        org.schabi.parakeetype.settings.screens.modelChoices().forEach { (tag, name) ->
+                            androidx.compose.material3.DropdownMenuItem(
+                                text = { Text(name) },
+                                onClick = { expanded = false; onMode(tag) }
+                            )
+                        }
+                    }
+                }
                 Box(modifier = Modifier.weight(1f)) {
                     KeyboardActionButton(
                         icon = Icons.Rounded.Keyboard,
@@ -440,6 +466,9 @@ fun KeyboardScreen(
 
     KeyboardScreen(
         uiState = uiState,
+        mode = viewModel.routingMode.collectAsState().value,
+        actualLanguage = viewModel.currentLanguage.collectAsState().value,
+        onMode = viewModel::chooseMode,
         isContinuous = isContinuous,
         triggerMode = triggerMode,
         onRecordStart = viewModel::onTalkPress,

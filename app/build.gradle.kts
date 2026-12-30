@@ -12,24 +12,26 @@ plugins {
 
 configure<ApplicationExtension> {
     namespace = "org.schabi.parakeetype"
+    buildToolsVersion = "37.0.0"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "org.schabi.parakeetype"
+        applicationId = "org.schabi.parakeetype.sven"
+        ndk { abiFilters.add("arm64-v8a") }
         minSdk = 31
         targetSdk = 37
         versionCode = 170
-        versionName = "0.7.0"
+        versionName = "0.7.0-sven.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -176,7 +178,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-service:2.11.1")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
-    implementation("com.github.woheller69:FreeDroidWarn:V1.14")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")

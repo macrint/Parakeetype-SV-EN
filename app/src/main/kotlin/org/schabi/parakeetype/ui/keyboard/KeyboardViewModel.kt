@@ -112,9 +112,13 @@ class KeyboardViewModel(
      * preserved and German fillers are removed in the displayed text, not just in the
      * stable-chunk tracking path).
      */
-    val currentLanguage: StateFlow<String> = appPreferences.forcedLanguage
-        .map { it ?: "en" }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "en")
+    val currentLanguage = MutableStateFlow("en")
+    var keyboardHint: String? = null
+    val routingMode = appPreferences.forcedLanguage.map { it ?: "auto" }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, "auto")
+    fun chooseMode(tag: String) {
+        viewModelScope.launch { appPreferences.setForcedLanguage(tag) }
+    }
 
     /**
      * `true` when the transcript post-processing pipeline (filler removal, stutter collapse,
@@ -469,6 +473,8 @@ class KeyboardViewModel(
                 _micLevel.value = 0f
                 var levelChunks = 0
                 repo.transcribe(
+                    languageHint = keyboardHint,
+                    languageChanged = { currentLanguage.value = it },
                     audio = audioCaptureManager.startCapture(
                         vadEnabled = vadSensitivity.value || instant,
                         rawSource = rawMicCapture.value,

@@ -93,7 +93,7 @@ class InferenceService : LifecycleService() {
      * on critical memory pressure (see [registerMemoryCallback]).
      */
     @Volatile
-    private var keepLoaded: Boolean = true
+    private var keepLoaded: Boolean = false
 
     /** `true` while the service is in the started (keep-loaded foreground) state. Main thread only. */
     private var isStarted: Boolean = false
@@ -198,7 +198,8 @@ class InferenceService : LifecycleService() {
 
         // Observe the selected model preference and reload the engine whenever it changes.
         lifecycleScope.launch(Dispatchers.Default) {
-            AppPreferences(applicationContext).selectedModelId.collect { modelId ->
+            AppPreferences(applicationContext).dualConfig.distinctUntilChanged().collect {
+                val modelId = ModelId.DEFAULT
                 currentModelId = modelId
                 memoryUnloaded = false  // a model change supersedes any memory-pressure unload
                 reloadForModel(modelId)
@@ -392,10 +393,14 @@ class InferenceService : LifecycleService() {
             currentRepository = null
 
             if (!ModelStorageManager.isModelReady(applicationContext, modelId)) {
-                Log.w(TAG, "Model $modelId files not present - engine stays Unloaded")
-                _engineState.value = EngineState.Unloaded
-                updateNotification(getString(R.string.notif_model_not_downloaded))
-                return
+                _engineState.value = EngineState.Loading
+                try {
+                    org.schabi.parakeetype.settings.model.Bundled.install(applicationContext)
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    _engineState.value = EngineState.Error(getString(R.string.dual_install_failed))
+                    return
+                }
             }
 
             // Log model file size and available memory before loading
@@ -418,19 +423,15 @@ class InferenceService : LifecycleService() {
             val startTime = System.currentTimeMillis()
             try {
                 // Closes the engine again when the service is destroyed during the load.
-                val engine = loadEngine(create = { SpeechEngineFactory.create(modelId) }, modelDir = modelDir) { engine ->
-                    // Apply forced-language preference so post-processing uses the correct locale.
-                    // For Parakeet TDT, this does not affect ONNX inference (no language tensor in
-                    // the current export) but controls filler removal and number normalisation.
-                    val lang = AppPreferences(applicationContext).forcedLanguage.first()
-                    if (lang != null) {
-                        engine.setLanguage(lang)
-                        Log.d(TAG, "Forced language '$lang' applied to engine for $modelId")
-                    }
-                }
-
+                val prefs = AppPreferences(applicationContext)
+                val (residency, threads) = prefs.dualConfig.first()
+                val mode = prefs.forcedLanguage.first() ?: "auto"
+                val detector = org.schabi.parakeetype.recognition.TextClassifierLanguageDetector(applicationContext)
+                val engine = loadEngine(create = {
+                    DualEngine(detector, threads, residency, mode)
+                }, modelDir = modelDir)
                 currentEngine = engine
-                currentRepository = InferenceRepository(engine, grammarCorrector)
+                currentRepository = InferenceRepository(engine, grammarCorrector, prefs.forcedLanguage)
                 _engineState.value = EngineState.Ready
                 updateNotification(getString(R.string.notif_engine_ready, ModelRegistry[modelId].displayName))
                 val elapsed = System.currentTimeMillis() - startTime

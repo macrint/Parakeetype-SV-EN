@@ -75,7 +75,7 @@ object ModelRegistry {
 // (separate decoder / joiner, 640-dim encoder output).
 private val parakeetUltra = ModelInfo(
     id = ModelId.PARAKEET_ULTRA,
-    displayName = "Parakeet Ultra (Default)",
+    displayName = "Parakeet Ultra + Pianissimo",
     description = "NVIDIA's Parakeet TDT v3 further trained by Moondream, for on-device ASR in English " +
             "and 24 other european languages like DE, FR, ES, IT, RU etc. Robust against background " +
             "noise, very fast and compact - the recommended choice for most devices. " +
@@ -85,6 +85,10 @@ private val parakeetUltra = ModelInfo(
     // Built from https://huggingface.co/mldecode/parakeet-ultra-onnx-int8 by devtools/package-model.sh.
     archiveUrl = PARAKEET_ULTRA_ARCHIVE,
     files = listOf(
+        ModelFile("sv/decoder_joint-model.int8.onnx", "0f9213242acd8874f2717c5e3cdb888d4e7673ddf3abb9ee3a2fd2eaf0acdd03"),
+        ModelFile("sv/encoder-model.int8.onnx", "13288a5f4f009bf6bf8a3260044d098f6922e8caf1c564521d4962fa5749f66c"),
+        ModelFile("sv/nemo128.onnx", "5b4a84c52eeaa615dc46d781cc7e4598f9b432184831d57493c48adcd01371a9"),
+        ModelFile("sv/vocab.txt", "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"),
         ModelFile("encoder.int8.onnx", "181382735a719c75076d13658dc4418de4b566aef39935ca0f8f55da16928f4e"),
         ModelFile("decoder.int8.onnx", "0ba8ace2de04bb2d9a6b20ed2d67138c23df4a385f268438df0ff200502de77a"),
         ModelFile("joiner.int8.onnx", "20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb"),

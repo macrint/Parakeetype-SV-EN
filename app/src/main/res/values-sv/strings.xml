@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Parakeetype</string>
-    <string name="service_name">Parakeetype taligenkänning</string>
-    <string name="subtype_voice">Parakeetype röstinmatning</string>
+    <string name="app_name">Parakeetype SV+EN</string>
+    <string name="service_name">Parakeetype SV+EN taligenkänning</string>
+    <string name="subtype_voice">Parakeetype SV+EN röstinmatning</string>
 
     <!-- Navigation titles -->
-    <string name="nav_title_model">Installera modell</string>
+    <string name="nav_title_model">Dikteringsmodeller</string>
     <string name="nav_title_input">Mikrofon, utlösare &amp; layout</string>
     <string name="nav_title_speech">Talbearbetning</string>
     <string name="nav_title_tools">Diagnostik</string>
@@ -21,7 +21,7 @@
     <string name="action_save">Spara</string>
     <string name="action_retry">Försök igen</string>
     <string name="action_set_as_active">Ange som aktiv</string>
-    <string name="action_open_parakeetype">Öppna Parakeetype</string>
+    <string name="action_open_parakeetype">Öppna Parakeetype SV+EN</string>
 
     <!-- Common states -->
 
@@ -54,21 +54,21 @@
     <string name="home_section_configuration">Konfiguration</string>
     <string name="home_ime_enabled">Tangentbordet är aktiverat</string>
     <string name="home_ime_not_enabled">Tangentbordet är inte aktiverat</string>
-    <string name="home_ime_enabled_subtitle">Parakeetype finns i listan över tangentbord.</string>
-    <string name="home_ime_not_enabled_subtitle">Lägg till Parakeetype i systemets tangentbordsinställningar.</string>
+    <string name="home_ime_enabled_subtitle">Parakeetype SV+EN finns i listan över tangentbord.</string>
+    <string name="home_ime_not_enabled_subtitle">Lägg till Parakeetype SV+EN i systemets tangentbordsinställningar.</string>
     <string name="home_mic_granted">Mikrofonåtkomst beviljad</string>
     <string name="home_mic_required">Mikrofonbehörighet krävs</string>
     <string name="home_mic_granted_subtitle">Ljudet bearbetas helt på enheten.</string>
     <string name="home_mic_required_subtitle">Tryck för att bevilja mikrofonåtkomst.</string>
-    <string name="home_model_ready">Modellen är redo</string>
+    <string name="home_model_ready">Svenska och engelska</string>
     <string name="home_model_not_downloaded">Modellen är inte installerad</string>
-    <string name="home_model_ready_subtitle">En transkriptionsmodell är installerad och redo.</string>
+    <string name="home_model_ready_subtitle">Välj språk, modell eller automatisk identifiering.</string>
     <string name="home_model_not_downloaded_subtitle">Installera en transkriptionsmodell för att använda tangentbordet.</string>
     <string name="home_recognizer_default">Systemets röstinmatning är inställd</string>
     <string name="home_recognizer_not_default">Systemets röstinmatning är inte inställd</string>
-    <string name="home_recognizer_default_subtitle">Andra appar använder Parakeetype för tal-till-text.</string>
-    <string name="home_recognizer_not_default_subtitle">Valfritt: välj Parakeetype som systemets röstinmatning så att andra appar kan använda det.</string>
-    <string name="home_recognizer_not_default_speech_subtitle">Valfritt: välj Parakeetype under Tal › Röstinmatning så att andra appar kan använda det.</string>
+    <string name="home_recognizer_default_subtitle">Andra appar använder Parakeetype SV+EN för tal-till-text.</string>
+    <string name="home_recognizer_not_default_subtitle">Valfritt: välj Parakeetype SV+EN som systemets röstinmatning så att andra appar kan använda det.</string>
+    <string name="home_recognizer_not_default_speech_subtitle">Valfritt: välj Parakeetype SV+EN under Tal › Röstinmatning så att andra appar kan använda det.</string>
     <string name="home_pref_input">Mikrofon, utlösarläge &amp; layout</string>
     <string name="home_pref_speech">Talaktivitet, efterbearbetning &amp; modellminne</string>
     <string name="home_pref_tools">Diagnostik</string>
@@ -80,7 +80,7 @@
     <string name="pref_trigger_hold">Håll ned för att tala</string>
     <string name="pref_trigger_tap_toggle">Tryck för att växla</string>
     <string name="pref_instant_mode_title">Direktläge</string>
-    <string name="pref_instant_mode_subtitle">Börjar lyssna så fort du byter till Parakeetype, t.ex. med mikrofonknappen på ett annat tangentbord. När du slutar prata skrivs texten in och du kommer tillbaka till det tangentbordet. Även inspelningar som startas med pratknappen byter tillbaka så fort texten är inskriven.</string>
+    <string name="pref_instant_mode_subtitle">Börjar lyssna så fort du byter till Parakeetype SV+EN, t.ex. med mikrofonknappen på ett annat tangentbord. När du slutar prata skrivs texten in och du kommer tillbaka till det tangentbordet. Även inspelningar som startas med pratknappen byter tillbaka så fort texten är inskriven.</string>
     <string name="pref_delete_title">Raderingsknapp</string>
     <string name="pref_delete_subtitle">Vad papperskorgsknappen på tangentbordet raderar. ”Sista meningen” tar bara bort den senaste meningen före markören, så att ett långt dokument aldrig raderas av misstag.</string>
     <string name="pref_delete_all">All text</string>
@@ -99,7 +99,7 @@
     <string name="pref_postprocessing_title">Efterbearbetning av transkription</string>
     <string name="pref_postprocessing_subtitle">Tar bort utfyllnadsord (eh, öh, hmm), slår ihop stamningar och rensar upprepade fraser som modellen ibland hallucinerar. Inaktivera för att få modellens exakta, obearbetade utdata - användbart för att ta reda på om rensningen orsakar utelämnade eller ändrade ord.</string>
     <string name="pref_keep_loaded_title">Håll modellen inläst</string>
-    <string name="pref_keep_loaded_subtitle">Behåller talmodellen i minnet medan du använder ett annat tangentbord, så att diktering är redo direkt när du byter tillbaka i stället för att modellen läses in på nytt. Kör en förgrundstjänst med en permanent avisering och använder cirka 700 MB RAM.</string>
+    <string name="pref_keep_loaded_subtitle">Av som standard. Behåll den senaste modellen i minnet mellan inspelningar med en beständig avisering. Välj Dikteringsmodeller för att behålla båda.</string>
     <string name="pref_load_on_startup_title">Läs in modellen vid start</string>
     <string name="pref_load_on_startup_subtitle">Läser in talmodellen i bakgrunden när enheten startar, efter en appuppdatering och efter en säkerhetskopiering, så att dikteringen är redo direkt. Kräver ”Håll modellen inläst”.</string>
     <string name="pref_diagnostics_title">Pipelinediagnostik</string>
@@ -130,7 +130,7 @@
 
     <!-- Model screen -->
     <string name="model_screen_title">Taligenkänningsmodeller</string>
-    <string name="model_screen_subtitle">Installera en modell och tryck på ”Ange som aktiv” för att använda den för transkription. Endast en modell läses in åt gången. Parakeetype har ingen internetåtkomst: du laddar ned modellfilen i webbläsaren och importerar den här.</string>
+    <string name="model_screen_subtitle">Installera en modell och tryck på ”Ange som aktiv” för att använda den för transkription. Endast en modell läses in åt gången. Parakeetype SV+EN har ingen internetåtkomst: du laddar ned modellfilen i webbläsaren och importerar den här.</string>
     <string name="model_size_format">~%d MB</string>
     <string name="model_active_label">Aktiv modell</string>
     <string name="dialog_delete_title">Bekräfta radering</string>
@@ -141,25 +141,25 @@
     <string name="model_importing_format">Importerar… %d%%</string>
     <string name="model_no_browser">Ingen webbläsare hittades för att öppna nedladdningslänken.</string>
     <string name="model_import_success">Modellen har importerats. Nu kan du radera det nedladdade arkivet.</string>
-    <string name="model_import_not_archive">Den valda filen är inte ett Parakeetype-modellarkiv.</string>
+    <string name="model_import_not_archive">Den valda filen är inte ett Parakeetype SV+EN-modellarkiv.</string>
     <string name="model_import_missing_files">Arkivet är ofullständigt. Saknas: %s</string>
     <string name="model_import_corrupted">Arkivet är skadat (kontrollsumman stämmer inte): %s. Ladda ned det igen.</string>
     <string name="model_import_io_error">Importen misslyckades: %s</string>
 
     <!-- Inference service notifications -->
-    <string name="notif_channel_name">Parakeetype rösttranskribering</string>
+    <string name="notif_channel_name">Parakeetype SV+EN rösttranskribering</string>
     <string name="notif_channel_desc">Visas medan rösttranskriberingsmotorn är aktiv</string>
     <string name="notif_engine_loading">Läser in transkriberingsmotorn…</string>
-    <string name="notif_model_not_downloaded">Modellen är inte installerad - öppna Parakeetype för att installera den</string>
-    <string name="notif_engine_ready">Parakeetype är redo (%s)</string>
+    <string name="notif_model_not_downloaded">Modellen är inte installerad - öppna Parakeetype SV+EN för att installera den</string>
+    <string name="notif_engine_ready">Parakeetype SV+EN är redo (%s)</string>
     <string name="notif_engine_failed">Motorn kunde inte läsas in: %s</string>
 
     <!-- Keyboard status messages -->
     <string name="status_transcribing">Transkriberar…</string>
     <string name="status_no_speech">Uppfattade inte det — försök igen</string>
-    <string name="status_engine_model_missing">Modellen är inte installerad - öppna Parakeetype för att installera den</string>
+    <string name="status_engine_model_missing">Modellen är inte installerad - öppna Parakeetype SV+EN för att installera den</string>
     <string name="status_engine_loading">Läser in transkriberingsmotorn…</string>
-    <string name="status_error_mic_permission">Mikrofonbehörighet nekad - öppna Parakeetype för att bevilja den</string>
+    <string name="status_error_mic_permission">Mikrofonbehörighet nekad - öppna Parakeetype SV+EN för att bevilja den</string>
     <string name="status_error_mic_init">Det gick inte att öppna mikrofonen</string>
     <string name="status_error_mic_busy">Mikrofonen används av en annan app</string>
     <string name="status_error_transcription">Transkriberingen misslyckades</string>
@@ -198,23 +198,41 @@
 
     <!-- Crash reports (local only, shared on request) -->
     <string name="crash_channel_name">Kraschrapporter</string>
-    <string name="crash_channel_desc">Visas efter att Parakeetype har kraschat, för att dela kraschloggen</string>
-    <string name="crash_notif_title">Parakeetype har kraschat</string>
+    <string name="crash_channel_desc">Visas efter att Parakeetype SV+EN har kraschat, för att dela kraschloggen</string>
+    <string name="crash_notif_title">Parakeetype SV+EN har kraschat</string>
     <string name="crash_notif_text">Tryck för att dela kraschloggen</string>
-    <string name="crash_dialog_title">Parakeetype har kraschat</string>
-    <string name="crash_dialog_message">En logg över kraschen har sparats på den här enheten. Om du delar den med utvecklaren blir det lättare att åtgärda problemet.\n\nLoggen innehåller bara Parakeetypes egna loggrader, men de kan innehålla text som du har dikterat. Den skickas aldrig någonstans om du inte delar den.</string>
+    <string name="crash_dialog_title">Parakeetype SV+EN har kraschat</string>
+    <string name="crash_dialog_message">En logg över kraschen har sparats på den här enheten. Om du delar den med utvecklaren blir det lättare att åtgärda problemet.\n\nLoggen innehåller bara Parakeetype SV+ENs egna loggrader, men de kan innehålla text som du har dikterat. Den skickas aldrig någonstans om du inte delar den.</string>
     <string name="crash_action_share">Dela</string>
     <string name="crash_action_dismiss">Stäng</string>
     <string name="crash_share_title">Dela kraschlogg</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
-    <string name="voice_input_label">Parakeetype röstinmatning</string>
+    <string name="voice_input_label">Parakeetype SV+EN röstinmatning</string>
     <string name="voice_input_speak_now">Tala nu</string>
     <string name="voice_input_transcribing">Transkriberar…</string>
     <string name="voice_input_done">Klar</string>
     <string name="voice_input_retry">Försök igen</string>
-    <string name="voice_input_error_no_model">Ingen talmodell har installerats. Öppna Parakeetype för att installera en.</string>
-    <string name="voice_input_error_permission">Parakeetype behöver åtkomst till mikrofonen.</string>
+    <string name="voice_input_error_no_model">Ingen talmodell har installerats. Öppna Parakeetype SV+EN för att installera en.</string>
+    <string name="voice_input_error_permission">Parakeetype SV+EN behöver åtkomst till mikrofonen.</string>
     <string name="voice_input_error_audio">Det gick inte att öppna mikrofonen.</string>
     <string name="voice_input_error_generic">Taligenkänningen misslyckades.</string>
+    <string name="dual_auto">Automatisk identifiering</string>
+    <string name="dual_key">Tgb</string>
+    <string name="dual_auto_short">Auto</string>
+    <string name="dual_follow">Följ tangentbord eller app</string>
+    <string name="dual_sv">Svenska · Pianissimo</string>
+    <string name="dual_en">Engelska · Parakeet Ultra</string>
+    <string name="dual_title">Dikteringsspråk</string>
+    <string name="dual_sub">Auto väljer en modell per inspelning utifrån de första sekunderna. Följ använder föregående tangentbords eller appens språk om det finns, annars Auto. Välj gärna språk manuellt för korta fraser.</string>
+    <string name="dual_memory">Minne och prestanda</string>
+    <string name="dual_memory_hint">Som standard läses modeller in vid behov och frigörs efter diktering. Slå på Håll modellen inläst under Talbearbetning för att behålla den senaste modellen eller båda.</string>
+    <string name="dual_both">Behåll båda modellerna i minnet</string>
+    <string name="dual_ram">Snabbare växling använder mer minne. Android kan fortfarande frigöra modellerna.</string>
+    <string name="dual_threads">CPU-trådar</string>
+    <string name="dual_threads_hint">Börja med 2. Fler trådar kan minska fördröjningen men öka värme och batteriförbrukning.</string>
+    <string name="dual_credit">Svenska använder Klang Pianissimo. Engelska använder Moondream Parakeet Ultra som också förstår svenska. Båda bygger på NVIDIA Parakeet och har licensen CC BY 4.0. All talbearbetning sker på enheten.</string>
+    <string name="dual_preparing">Förbereder svensk och engelsk diktering utan uppkoppling. Låt skärmen vara öppen medan appen kontrollerar båda modellerna.</string>
+    <string name="dual_install_failed">Det gick inte att förbereda modellerna. Kontrollera att du har minst 1,5 GB ledigt och försök igen.</string>
+    <string name="dual_retry">Försök igen</string>
 </resources>

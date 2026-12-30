@@ -219,7 +219,7 @@ data class ChunkDecodeResult(
  *  4. greedy TDT     →  token IDs via decoder + joiner with LSTM state carry-over
  *  5. detokenise     →  string via vocab.txt
  */
-class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
+class ParakeetEngine(private val threads: Int = 2) : SpeechEngine, ChunkStreamingEngine {
 
     private var env: OrtEnvironment? = null
     private var prepSession: OrtSession? = null
@@ -229,6 +229,8 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
     /** The joint network (`joiner`). */
     private var joinSession: OrtSession? = null
 
+    // Klang's NeMo export includes the joint operation in the prediction graph.
+    private var fused = false
     private var vocabulary: Array<String> = emptyArray()
     private var blankId: Int = FALLBACK_BLANK_ID
     private var numDurations: Int = 0   // derived at load: outputDim - (blankId + 1)
@@ -283,11 +285,12 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
         check(!isLoaded) { "Already loaded; call close() before reloading" }
 
         val opts = OrtSession.SessionOptions().apply {
-            setIntraOpNumThreads(2)
+            setIntraOpNumThreads(threads)
             setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
             setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
         }
 
+        try {
         env = OrtEnvironment.getEnvironment()
         val e = env!!
 
@@ -299,12 +302,12 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
             Log.w(TAG, "nemo128.onnx absent - will forward raw audio to encoder (shapes will mismatch)")
         }
 
-        encSession = e.createSession(File(modelDir, Files.ENCODER).absolutePath, opts)
-        logSession("encoder", encSession!!)
-        decSession = e.createSession(File(modelDir, Files.DECODER).absolutePath, opts)
-        logSession("decoder", decSession!!)
-        joinSession = e.createSession(File(modelDir, Files.JOINER).absolutePath, opts)
-        logSession("joiner", joinSession!!)
+        fused = File(modelDir, "decoder_joint-model.int8.onnx").isFile
+        val encoder = if (fused) "encoder-model.int8.onnx" else Files.ENCODER
+        val decoder = if (fused) "decoder_joint-model.int8.onnx" else Files.DECODER
+        encSession = e.createSession(File(modelDir, encoder).absolutePath, opts)
+        decSession = e.createSession(File(modelDir, decoder).absolutePath, opts)
+        if (!fused) joinSession = e.createSession(File(modelDir, Files.JOINER).absolutePath, opts)
 
         // vocab.txt format: "<token_text> <id>" (e.g. "▁like 2656").
         // Lines are in ID order so line N = token ID N - we just need the first field.
@@ -324,13 +327,13 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
         Log.d(TAG, "Blank id: $blankId  ('$blankLabel')")
 
         // Derive numDurations from the joint's first output dimension
-        val jointSession = joinSession!!
+        val jointSession = joinSession ?: checkNotNull(decSession)
         val jointOutInfo = jointSession.outputInfo[jointSession.outputNames.first()]
         val jointDim = (jointOutInfo?.info as? ai.onnxruntime.TensorInfo)?.shape?.last()?.toInt() ?: 0
         numDurations = if (jointDim > blankId + 1) jointDim - (blankId + 1) else 0
         Log.d(TAG, "Joint output dim: $jointDim  numDurations: $numDurations")
 
-        opts.close()
+        } finally { opts.close() }
         isLoaded = true
         Log.d(TAG, "ParakeetEngine ready (modelDir=${modelDir.path})")
         val elapsed = System.currentTimeMillis() - startTime
@@ -593,7 +596,7 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
         var t = frameStart
         var maxIter = (frameEnd - frameStart) * 20 + 50   // per-range safety cap
         var tokensAtFrame = 0             // per-frame guard against duration=0 loops
-        val maxTokensPerFrame = 30
+        val maxTokensPerFrame = if (fused) 10 else 30
         val maxHypothesis = 2000     // ~20-30 s of speech at typical token rate
 
         while (t < frameEnd && maxIter-- > 0 && hypothesis.size < maxHypothesis) {
@@ -604,12 +607,15 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
                 env, FloatBuffer.wrap(frameData), longArrayOf(1L, encDim.toLong(), 1L)
             )
             try {
-                val pred = predictor?.takeIf {
+                val pred = if (fused) {
+                    // The frame is an input to the fused graph. Never reuse its logits on blank runs.
+                    runPredictor(env, session, prevToken, lstmState1, lstmState2, frameTensor)
+                } else predictor?.takeIf {
                     it.token == prevToken && it.inState1 === lstmState1 && it.inState2 === lstmState2
                 } ?: runPredictor(env, session, prevToken, lstmState1, lstmState2)
                 predictor = pred
                 run {
-                    val logits = runJoiner(env, frameTensor, pred.decoderOut)
+                    val logits = if (fused) pred.decoderOut else runJoiner(env, frameTensor, pred.decoderOut)
 
                     // Token: argmax over [0..blankId] (inclusive)
                     val predictedToken = (0..blankId).maxByOrNull { logits[it] } ?: blankId
@@ -705,18 +711,27 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
         token: Int,
         state1: FloatArray,
         state2: FloatArray,
+        encoderFrame: OnnxTensor? = null,
     ): PredictorOutput {
         val targetTensor = OnnxTensor.createTensor(env, IntBuffer.wrap(intArrayOf(token)), longArrayOf(1L, 1L))
         val targetLenTensor = OnnxTensor.createTensor(env, IntBuffer.wrap(intArrayOf(1)), longArrayOf(1L))
         val hTensor = OnnxTensor.createTensor(env, FloatBuffer.wrap(state1), LSTM_STATE_SHAPE)
         val cTensor = OnnxTensor.createTensor(env, FloatBuffer.wrap(state2), LSTM_STATE_SHAPE)
-        val inputs = mapOf(
+        val inputs = if (encoderFrame != null) mapOf(
+            "encoder_outputs" to encoderFrame,
+            "targets" to targetTensor,
+            "target_length" to targetLenTensor,
+            "input_states_1" to hTensor,
+            "input_states_2" to cTensor,
+        ) else mapOf(
             Names.PRED_IN_TARGETS to targetTensor,
             Names.PRED_IN_TARGET_LEN to targetLenTensor,
             Names.PRED_IN_H to hTensor,
             Names.PRED_IN_C to cTensor,
         )
-        val outputNames = session.outputNames.toList()
+        val outputNames = if (encoderFrame != null)
+            listOf("outputs", "prednet_lengths", "output_states_1", "output_states_2")
+        else session.outputNames.toList()
         try {
             return session.run(inputs).use { result ->
                 PredictorOutput(

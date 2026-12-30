@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Parakeetype</string>
-    <string name="service_name">Разпознаване на говор с Parakeetype</string>
-    <string name="subtype_voice">Гласово въвеждане с Parakeetype</string>
+    <string name="app_name">Parakeetype SV+EN</string>
+    <string name="service_name">Разпознаване на говор с Parakeetype SV+EN</string>
+    <string name="subtype_voice">Гласово въвеждане с Parakeetype SV+EN</string>
 
     <!-- Navigation titles -->
-    <string name="nav_title_model">Инсталиране на модел</string>
+    <string name="nav_title_model">Dictation models</string>
     <string name="nav_title_input">Микрофон, задействане и разположение</string>
     <string name="nav_title_speech">Обработка на говора</string>
     <string name="nav_title_tools">Диагностика</string>
@@ -21,7 +21,7 @@
     <string name="action_save">Запазване</string>
     <string name="action_retry">Нов опит</string>
     <string name="action_set_as_active">Задаване като активен</string>
-    <string name="action_open_parakeetype">Отваряне на Parakeetype</string>
+    <string name="action_open_parakeetype">Отваряне на Parakeetype SV+EN</string>
 
     <!-- Common states -->
 
@@ -54,21 +54,21 @@
     <string name="home_section_configuration">Конфигурация</string>
     <string name="home_ime_enabled">Клавиатурата е активирана</string>
     <string name="home_ime_not_enabled">Клавиатурата не е активирана</string>
-    <string name="home_ime_enabled_subtitle">Parakeetype е в списъка с клавиатури.</string>
-    <string name="home_ime_not_enabled_subtitle">Добавете Parakeetype в системните настройки за клавиатурата.</string>
+    <string name="home_ime_enabled_subtitle">Parakeetype SV+EN е в списъка с клавиатури.</string>
+    <string name="home_ime_not_enabled_subtitle">Добавете Parakeetype SV+EN в системните настройки за клавиатурата.</string>
     <string name="home_mic_granted">Достъпът до микрофона е разрешен</string>
     <string name="home_mic_required">Изисква се разрешение за микрофона</string>
     <string name="home_mic_granted_subtitle">Аудиото се обработва изцяло на устройството.</string>
     <string name="home_mic_required_subtitle">Докоснете, за да разрешите достъпа до микрофона.</string>
-    <string name="home_model_ready">Моделът е готов</string>
+    <string name="home_model_ready">Swedish and English</string>
     <string name="home_model_not_downloaded">Моделът не е инсталиран</string>
-    <string name="home_model_ready_subtitle">Модел за разпознаване на говор е инсталиран и готов за работа.</string>
+    <string name="home_model_ready_subtitle">Choose a language, a model or automatic detection.</string>
     <string name="home_model_not_downloaded_subtitle">Инсталирайте модел за разпознаване на говор, за да използвате клавиатурата.</string>
     <string name="home_recognizer_default">Системното гласово въвеждане е настроено</string>
     <string name="home_recognizer_not_default">Системното гласово въвеждане не е настроено</string>
-    <string name="home_recognizer_default_subtitle">Други приложения използват Parakeetype за преобразуване на говор в текст.</string>
-    <string name="home_recognizer_not_default_subtitle">По избор: изберете Parakeetype за системно гласово въвеждане, за да могат други приложения да го използват.</string>
-    <string name="home_recognizer_not_default_speech_subtitle">По избор: в „Говор“ › „Гласово въвеждане“ изберете Parakeetype, за да могат други приложения да го използват.</string>
+    <string name="home_recognizer_default_subtitle">Други приложения използват Parakeetype SV+EN за преобразуване на говор в текст.</string>
+    <string name="home_recognizer_not_default_subtitle">По избор: изберете Parakeetype SV+EN за системно гласово въвеждане, за да могат други приложения да го използват.</string>
+    <string name="home_recognizer_not_default_speech_subtitle">По избор: в „Говор“ › „Гласово въвеждане“ изберете Parakeetype SV+EN, за да могат други приложения да го използват.</string>
     <string name="home_pref_input">Микрофон, режим на задействане и разположение</string>
     <string name="home_pref_speech">Гласова активност, последваща обработка и памет за модела</string>
     <string name="home_pref_tools">Диагностика</string>
@@ -80,7 +80,7 @@
     <string name="pref_trigger_hold">Задържане за говорене</string>
     <string name="pref_trigger_tap_toggle">Докосване за вкл./изкл.</string>
     <string name="pref_instant_mode_title">Мигновен режим</string>
-    <string name="pref_instant_mode_subtitle">Започва да слуша веднага щом превключите към Parakeetype, напр. с клавиша за микрофон на друга клавиатура. Когато спрете да говорите, текстът се въвежда и се връщате към тази клавиатура. Записите, стартирани с бутона за говорене, също се връщат обратно, след като текстът бъде въведен.</string>
+    <string name="pref_instant_mode_subtitle">Започва да слуша веднага щом превключите към Parakeetype SV+EN, напр. с клавиша за микрофон на друга клавиатура. Когато спрете да говорите, текстът се въвежда и се връщате към тази клавиатура. Записите, стартирани с бутона за говорене, също се връщат обратно, след като текстът бъде въведен.</string>
     <string name="pref_delete_title">Бутон за изтриване</string>
     <string name="pref_delete_subtitle">Какво изтрива бутонът с кошче на клавиатурата. «Последно изречение» премахва само последното изречение преди курсора, така че дълъг документ никога да не бъде изтрит по невнимание.</string>
     <string name="pref_delete_all">Целият текст</string>
@@ -99,7 +99,7 @@
     <string name="pref_postprocessing_title">Последваща обработка на текста</string>
     <string name="pref_postprocessing_subtitle">Премахва думите паразити (ъъ, ъм, хм), обединява заекванията и изчиства повтарящи се фрази, които моделът понякога си измисля. Деактивирайте, за да получавате необработения изход на модела – полезно, за да проверите дали изчистването пропуска или променя думи.</string>
     <string name="pref_keep_loaded_title">Моделът да остава зареден</string>
-    <string name="pref_keep_loaded_subtitle">Държи модела за говор в паметта, докато използвате друга клавиатура, така че диктуването да е готово веднага щом превключите обратно, без повторно зареждане на модела. Работи като услуга на преден план с постоянно известие и заема около 700 МБ оперативна памет.</string>
+    <string name="pref_keep_loaded_subtitle">Off by default. Keep the last model ready between recordings with a persistent notification. To keep both, open Dictation models.</string>
     <string name="pref_load_on_startup_title">Зареждане на модела при стартиране</string>
     <string name="pref_load_on_startup_subtitle">Зарежда говорния модел във фонов режим след стартиране на устройството, след актуализация на приложението и след резервно копие, така че диктовката да е готова веднага. Изисква „Моделът да остава зареден“.</string>
     <string name="pref_diagnostics_title">Диагностика на конвейера</string>
@@ -130,7 +130,7 @@
 
     <!-- Model screen -->
     <string name="model_screen_title">Модели за разпознаване на говор</string>
-    <string name="model_screen_subtitle">Инсталирайте модел и докоснете «Задаване като активен», за да го използвате за разпознаване. Зарежда се само един модел наведнъж. Parakeetype няма достъп до интернет: изтегляте файла на модела в браузъра си и го импортирате тук.</string>
+    <string name="model_screen_subtitle">Инсталирайте модел и докоснете «Задаване като активен», за да го използвате за разпознаване. Зарежда се само един модел наведнъж. Parakeetype SV+EN няма достъп до интернет: изтегляте файла на модела в браузъра си и го импортирате тук.</string>
     <string name="model_size_format">~%d МБ</string>
     <string name="model_active_label">Активен модел</string>
     <string name="dialog_delete_title">Потвърждаване на изтриването</string>
@@ -141,25 +141,25 @@
     <string name="model_importing_format">Импортира се… %d%%</string>
     <string name="model_no_browser">Не е намерен браузър за отваряне на връзката за изтегляне.</string>
     <string name="model_import_success">Моделът е импортиран. Вече можете да изтриете изтегления архив.</string>
-    <string name="model_import_not_archive">Избраният файл не е архив с модел за Parakeetype.</string>
+    <string name="model_import_not_archive">Избраният файл не е архив с модел за Parakeetype SV+EN.</string>
     <string name="model_import_missing_files">Архивът е непълен. Липсват: %s</string>
     <string name="model_import_corrupted">Архивът е повреден (контролната сума не съвпада): %s. Изтеглете го отново.</string>
     <string name="model_import_io_error">Импортирането не бе успешно: %s</string>
 
     <!-- Inference service notifications -->
-    <string name="notif_channel_name">Транскрибиране на говор с Parakeetype</string>
+    <string name="notif_channel_name">Транскрибиране на говор с Parakeetype SV+EN</string>
     <string name="notif_channel_desc">Показва се, докато механизмът за разпознаване на говор е активен</string>
     <string name="notif_engine_loading">Механизмът за разпознаване се зарежда…</string>
-    <string name="notif_model_not_downloaded">Моделът не е инсталиран – отворете Parakeetype, за да го инсталирате</string>
-    <string name="notif_engine_ready">Parakeetype: готово (%s)</string>
+    <string name="notif_model_not_downloaded">Моделът не е инсталиран – отворете Parakeetype SV+EN, за да го инсталирате</string>
+    <string name="notif_engine_ready">Parakeetype SV+EN: готово (%s)</string>
     <string name="notif_engine_failed">Механизмът за разпознаване не можа да се зареди: %s</string>
 
     <!-- Keyboard status messages -->
     <string name="status_transcribing">Разпознава се…</string>
     <string name="status_no_speech">Нищо не бе разпознато – опитайте отново</string>
-    <string name="status_engine_model_missing">Моделът не е инсталиран – отворете Parakeetype, за да го инсталирате</string>
+    <string name="status_engine_model_missing">Моделът не е инсталиран – отворете Parakeetype SV+EN, за да го инсталирате</string>
     <string name="status_engine_loading">Механизмът за разпознаване се зарежда…</string>
-    <string name="status_error_mic_permission">Няма разрешение за микрофона – отворете Parakeetype, за да го дадете</string>
+    <string name="status_error_mic_permission">Няма разрешение за микрофона – отворете Parakeetype SV+EN, за да го дадете</string>
     <string name="status_error_mic_init">Микрофонът не можа да бъде отворен</string>
     <string name="status_error_mic_busy">Микрофонът се използва от друго приложение</string>
     <string name="status_error_transcription">Разпознаването не бе успешно</string>
@@ -198,23 +198,41 @@
 
     <!-- Crash reports (local only, shared on request) -->
     <string name="crash_channel_name">Отчети за сривове</string>
-    <string name="crash_channel_desc">Показва се след срив на Parakeetype, за да споделите регистрационния файл за срива</string>
-    <string name="crash_notif_title">Приложението Parakeetype се срина</string>
+    <string name="crash_channel_desc">Показва се след срив на Parakeetype SV+EN, за да споделите регистрационния файл за срива</string>
+    <string name="crash_notif_title">Приложението Parakeetype SV+EN се срина</string>
     <string name="crash_notif_text">Докоснете, за да споделите регистрационния файл за срива</string>
-    <string name="crash_dialog_title">Приложението Parakeetype се срина</string>
-    <string name="crash_dialog_message">На това устройство е запазен регистрационен файл за срива. Ако го споделите с разработчика, ще помогнете проблемът да бъде отстранен.\n\nФайлът съдържа само собствените записи на Parakeetype, но в тях може да има продиктуван от вас текст. Той не се изпраща никъде, освен ако не го споделите.</string>
+    <string name="crash_dialog_title">Приложението Parakeetype SV+EN се срина</string>
+    <string name="crash_dialog_message">На това устройство е запазен регистрационен файл за срива. Ако го споделите с разработчика, ще помогнете проблемът да бъде отстранен.\n\nФайлът съдържа само собствените записи на Parakeetype SV+EN, но в тях може да има продиктуван от вас текст. Той не се изпраща никъде, освен ако не го споделите.</string>
     <string name="crash_action_share">Споделяне</string>
     <string name="crash_action_dismiss">Отхвърляне</string>
     <string name="crash_share_title">Споделяне на регистрационния файл за срива</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
-    <string name="voice_input_label">Гласово въвеждане с Parakeetype</string>
+    <string name="voice_input_label">Гласово въвеждане с Parakeetype SV+EN</string>
     <string name="voice_input_speak_now">Говорете сега</string>
     <string name="voice_input_transcribing">Разпознава се…</string>
     <string name="voice_input_done">Готово</string>
     <string name="voice_input_retry">Нов опит</string>
-    <string name="voice_input_error_no_model">Няма инсталиран модел за говор. Отворете Parakeetype, за да инсталирате такъв.</string>
-    <string name="voice_input_error_permission">Parakeetype се нуждае от достъп до микрофона.</string>
+    <string name="voice_input_error_no_model">Няма инсталиран модел за говор. Отворете Parakeetype SV+EN, за да инсталирате такъв.</string>
+    <string name="voice_input_error_permission">Parakeetype SV+EN се нуждае от достъп до микрофона.</string>
     <string name="voice_input_error_audio">Микрофонът не можа да бъде отворен.</string>
     <string name="voice_input_error_generic">Разпознаването на говор не бе успешно.</string>
+    <string name="dual_auto">Automatic detection</string>
+    <string name="dual_key">Keys</string>
+    <string name="dual_auto_short">Auto</string>
+    <string name="dual_follow">Follow keyboard or app</string>
+    <string name="dual_sv">Swedish · Pianissimo</string>
+    <string name="dual_en">English · Parakeet Ultra</string>
+    <string name="dual_title">Dictation language</string>
+    <string name="dual_sub">Auto uses the first few seconds to choose one model per recording. Follow uses the previous keyboard or app language when available, otherwise Auto. For short phrases, select a language before speaking.</string>
+    <string name="dual_memory">Memory and performance</string>
+    <string name="dual_memory_hint">By default, the app loads models on demand and releases them after dictation. Turn on Keep Model Loaded in Speech Processing to keep the last model or both.</string>
+    <string name="dual_both">Keep both models ready</string>
+    <string name="dual_ram">Faster switching uses more memory. Android can still unload the models.</string>
+    <string name="dual_threads">CPU threads</string>
+    <string name="dual_threads_hint">Start with 2. More threads can reduce delays but may increase heat and battery use.</string>
+    <string name="dual_credit">Swedish uses Klang Pianissimo. English uses Moondream Parakeet Ultra, which also understands Swedish. Both are based on NVIDIA Parakeet and licensed under CC BY 4.0. All speech processing runs on this device.</string>
+    <string name="dual_preparing">Preparing Swedish and English for offline dictation. Keep this screen open while the app verifies both models.</string>
+    <string name="dual_install_failed">Could not prepare the models. Check that you have at least 1.5 GB free and try again.</string>
+    <string name="dual_retry">Try again</string>
 </resources>
